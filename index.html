@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sparkle Kids - Safe & Fun World</title>
+<style>
+  :root {
+    --baby-blue: #b8e1ff;
+    --baby-blue-dark: #7cc0f5;
+    --bg-cream: #fdfbf7;
+    --card-bg: #ffffff;
+    --text-main: #2d3e50;
+    --text-muted: #64748b;
+    --wood-light: #d7b28a;
+    --wood-dark: #a87b51;
+    --shadow: 0 8px 20px rgba(45, 62, 80, 0.08);
+    --radius: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: url('assets/main/bg.jpg') center/cover no-repeat fixed, var(--bg-cream);
+    color: var(--text-main);
+    min-height: 150vh;
+    display: flex;
+    flex-direction: column;
+  }
+/* ===== FLYING BUTTERFLIES ===== */
+  .butterfly {
+    position: fixed;
+    z-index: 99;
+    pointer-events: none;
+    object-fit: contain;
+  }
+
+  .b1 {
+    width: 60px;
+    top: 18%;
+    left: -70px;
+    animation: flyRight 14s linear infinite;
+  }
+
+  .b2 {
+    width: 60px;
+    top: 42%;
+    right: -70px;
+    animation: flyLeft 17s linear infinite;
+    animation-delay: 2s;
+  }
+.b3 {
+    width: 60px;
+    top: 68%;
+    left: -70px;
+    animation: flyRight 19s linear infinite;
+    animation-delay: 5s;
+  }
+
+  .b4 {
+    width: 60px;
+    top: 30%;
+    right: -70px;
+    animation: flyLeft 15s linear infinite;
+    animation-delay: 8s;
+  }
+
+  @keyframes flyRight {
+    0% { transform: translate(0, 0) rotate(10deg); }
+    25% { transform: translate(28vw, -28px) rotate(-5deg); }
+    50% { transform: translate(55vw, 18px) rotate(12deg); }
+    75% { transform: translate(82vw, -22px) rotate(-4deg); }
+    100% { transform: translate(115vw, 5px) rotate(10deg); }
+  }
+
+  @keyframes flyLeft {
+    0% { transform: translate(0, 0) scaleX(-1) rotate(10deg); }
+    25% { transform: translate(-28vw, 24px) scaleX(-1) rotate(-6deg); }
+    50% { transform: translate(-55vw, -20px) scaleX(-1) rotate(10deg); }
+    75% { transform: translate(-82vw, 18px) scaleX(-1) rotate(-5deg); }
+    100% { transform: translate(-115vw, -8px) scaleX(-1) rotate(8deg); }
+  }
+  /* ===== HEADER (Baby Blue + White Rhombus & Dots) ===== */
+  .site-header {
+    background-color: var(--baby-blue);
+    background-image:
+      radial-gradient(#ffffff 2.4px, transparent 2.5px),
+      radial-gradient(#ffffff 2.4px, transparent 2.5px),
+      linear-gradient(135deg, rgba(255,255,255,0.45) 25%, transparent 25%),
+      linear-gradient(225deg, rgba(255,255,255,0.45) 25%, transparent 25%),
+      linear-gradient(45deg, rgba(255,255,255,0.45) 25%, transparent 25%),
+      linear-gradient(315deg, rgba(255,255,255,0.45) 25%, transparent 25%);
+    background-position: 0 0, 24px 24px, 24px 0, 24px 0, 0 0, 0 0;
+    background-size: 48px 48px;
+    border-bottom: 5px solid var(--baby-blue-dark);
+    padding: 14px 20px 16px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(124, 192, 245, 0.25);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Your Hand-Drawn / Generated Cute Characters */
+  .characters-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    margin-bottom: 4px;
+    animation: gentleBob 3s ease-in-out infinite;
+  }
+
+  .characters-img {
+    width: 100%;
+    height: auto;
+    max-height: 115px;
+    object-fit: contain;
+  }
+
+  @keyframes gentleBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .site-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+    font-weight: 900;
+    color: #1f4f78;
+    letter-spacing: 0.5px;
+    text-shadow: 0 3px 0 #ffffff, 0 6px 14px rgba(31, 79, 120, 0.14);
+  }
+
+  .site-subtitle {
+    font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+    font-weight: 700;
+    color: #2f5e85;
+    background: rgba(255, 255, 255, 0.78);
+    padding: 6px 16px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .main-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 18px 40px;
+    flex: 1;
+  }
+
+  /* ===== CATEGORY FILTER TABS ===== */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+
+  .filter-btn {
+    border: 2px solid #d9e8f5;
+    background: #ffffff;
+    color: var(--text-main);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(45, 62, 80, 0.05);
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--baby-blue-dark);
+  }
+
+  .filter-btn.active {
+    background: var(--baby-blue-dark);
+    color: #ffffff;
+    border-color: #55a9ed;
+    box-shadow: 0 5px 14px rgba(85, 169, 237, 0.35);
+  }
+
+  /* ===== RESPONSIVE GAMES GRID ===== */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+  }
+
+  .game-card {
+    background: var(--card-bg);
+    border: 3px solid #e6f2fc;
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-main);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .game-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--baby-blue-dark);
+    box-shadow: 0 12px 26px rgba(45, 62, 80, 0.12);
+  }
+
+  .game-card.hidden {
+    display: none;
+  }
+
+  .card-icon {
+    width: 96px;
+    height: 96px;
+    border-radius: 24px;
+    background: #f0f8ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    border: 2px solid #dceeff;
+  }
+
+  .game-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .game-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .tag.ready {
+    background: #e3f9ec;
+    color: #167a44;
+    border: 1px solid #b5ebd0;
+  }
+
+  .tag.soon {
+    background: #fff5e0;
+    color: #9e6500;
+    border: 1px solid #ffe0a3;
+  }
+
+  /* ===== FOOTER (Cute Warm Wood Style) ===== */
+  .wood-footer {
+position: relative;
+margin-top: 110px;
+    background-color: var(--wood-light);
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(168, 123, 81, 0.12) 0px,
+      rgba(168, 123, 81, 0.12) 2px,
+      transparent 2px,
+      transparent 28px
+    );
+    border-top: 6px solid var(--wood-dark);
+    padding: 22px 18px;
+    text-align: center;
+    color: #3d2817;
+    box-shadow: inset 0 6px 12px rgba(90, 56, 28, 0.15);
+  }
+.footer-kids-img {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 480px);
+  height: auto;
+  pointer-events: none;
+  margin-bottom: -105px;
+}
+
+  .footer-badge {
+position: relative;
+z-index: 2;
+    display: inline-block;
+    background: rgba(255, 248, 236, 0.88);
+    border: 2px solid var(--wood-dark);
+    border-radius: 14px;
+    padding: 12px 22px;
+    max-width: 680px;
+    box-shadow: 0 4px 10px rgba(61, 40, 23, 0.15);
+  }
+
+  .footer-badge strong {
+    font-size: 15px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .footer-badge span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #5a3c24;
+  }
+
+  /* Mobile tweaks */
+  @media (max-width: 600px) {
+    .games-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .game-card {
+      padding: 14px 10px;
+    }
+    .card-icon {
+      width: 72px;
+      height: 72px;
+      font-size: 32px;
+    }
+    .filter-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+  /* ===== TOP RIGHT CONTROLS (INFO + LANG) ===== */
+  .top-controls {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 999;
+  }
+
+  .info-btn, .home-lang-select {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1f4f78;
+    border: 2px solid #7cc0f5;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease;
+  }
+
+  .info-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+  }
+
+  .home-lang-select {
+    padding: 7px 12px;
+    outline: none;
+  }
+
+  .info-btn:hover, .home-lang-select:hover {
+    transform: translateY(-2px);
+  }
+
+ }
+/* ===== LANGUAGE SELECT (TOP RIGHT CORNER) ===== */
+  .lang-corner {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 900;
+  }
+
+  .home-lang-select {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1f4f78;
+    border: 2px solid #7cc0f5;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 7px 14px;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ===== INFO BUTTON NEXT TO "SPARKLE KIDS" ===== */
+  .title-with-info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .info-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1f4f78;
+    border: 2px solid #7cc0f5;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease, background 0.2s ease;
+    vertical-align: middle;
+  }
+
+  .info-btn:hover {
+    transform: scale(1.1);
+    background: #e8f5ff;
+  }
+
+  /* ===== INFO MODAL POPUP (HIDDEN BY DEFAULT!) ===== */
+  .info-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 35, 60, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .info-modal-overlay.show {
+    display: flex;
+  }
+
+  .info-modal {
+    background: #ffffff;
+    border: 4px solid #b8e1ff;
+    border-radius: 24px;
+    max-width: 520px;
+    width: 100%;
+    padding: 28px 26px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    color: #2d3e50;
+  }
+
+  .info-modal h2 {
+    color: #1f4f78;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+  }
+
+  .info-modal p {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  .close-modal-btn {
+    background: #7cc0f5;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 28px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .close-modal-btn:hover {
+    background: #5aaae8;
+  }
+</style>
+</head>
+<body>
+<!-- TOP CONTROLS: LANGUAGE + INFO -->
+ <div class="lang-corner">
+    <select id="homeLangSelect" class="home-lang-select" aria-label="Language" onchange="applyHomeLang(this.value)">
+      <option value="en">🇬🇧 English</option>
+      <option value="ar">🇪🇬 العربية</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="pl">🇵🇱 Polski</option>
+      <option value="zh">🇨🇳 中文</option>
+      <option value="ja">🇯🇵 日本語</option>
+    </select>
+  </div>
+  <!-- INFO MODAL POPUP -->
+  <div class="info-modal-overlay" id="infoModal">
+    <div class="info-modal" id="infoModalBox">
+      <h2 id="modalTitle">✨ About Sparkle Kids</h2>
+      <p id="modalMission">
+        Sparkle Kids is a 100% safe, ad-free learning space built for children to explore freely without parents worrying about inappropriate content, pop-ups, or external links.
+      </p>
+      <p id="modalAbout">
+        Created with care by Sama, an English translation student who wants every child to enjoy a gentle, joyful, and safe corner of the internet.
+      </p>
+      <button class="close-modal-btn" id="closeInfoBtn" onclick="document.getElementById('infoModal').style.display='none'">Thank you!💛</button> <button class="close-modal-btn" style="background:#eef6ff; color:#1f4f78; border:2px solid #b8dcff; margin-inline-start:8px;" onclick="document.getElementById('infoModal').style.display='none'; document.getElementById('creatorModal').style.display='flex';">✨About Sama</button>
+    </div>
+    </div>
+</div> </div>
+<img src="assets/main/butterfly1.gif" alt="Blue butterfly" class="butterfly b1">
+  <img src="assets/main/butterfly2.gif" alt="Pink butterfly" class="butterfly b2">
+<img src="assets/main/butterfly1.gif" alt="Blue butterfly" class="butterfly b3">
+  <img src="assets/main/butterfly2.gif" alt="Pink butterfly" class="butterfly b4">
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Your Hand-Drawn Characters Displayed Here! -->
+      <div class="characters-wrapper">
+        <img src="assets/main/hero.png" alt="Sparkle Kids Heroes" class="characters-img">
+      </div>
+      <h1 class="site-title title-with-info">
+  Sparkle Kids
+  <button class="info-btn" id="openInfoBtn" title="About Sparkle Kids" aria-label="About Sparkle Kids" onclick="document.getElementById('infoModal').style.display='flex'">i</button>
+</h1>
+      <p class="site-subtitle">100% Safe • No Ads • No Pop-Ups • Made for Kids</p>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+
+    <!-- FILTER TABS -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all" type="button">All</button>
+      <button class="filter-btn" data-filter="learning" type="button">Learning</button>
+      <button class="filter-btn" data-filter="dressup" type="button">Dress Up</button>
+      <button class="filter-btn" data-filter="stories" type="button">Stories</button>
+      <button class="filter-btn" data-filter="care" type="button">Care & Play</button>
+    </div>
+
+    <!-- GAMES GRID -->
+    <div class="games-grid" id="gamesGrid">
+
+      <!-- Card 1: Colors Tree -->
+      <a href="games/colors-tree.html" class="game-card" data-category="learning">
+        <div class="card-icon" style="background:#e8faf0;border-color:#b7ebd0;">🌳</div>
+        <h3>Colors Tree</h3>
+        <p>Learn colors, explore examples & grow fruits on the tree.</p>
+        <span class="tag ready">Play Now</span>
+      </a>
+<!-- Card: Ocean World -->
+      <a href="games/ocean.html" class="game-card" data-category="learning">
+        <div class="card-icon" style="background:#e6f6ff;border-color:#b3e0ff;">🐠</div>
+        <h3>Ocean World</h3>
+        <p>Tap swimming fish & sea creatures to hear their names!</p>
+        <span class="tag ready">Play Now</span>
+      </a>
+      <!-- Card 2: Alphabet A-Z -->
+      <a href="#" class="game-card" data-category="learning">
+        <div class="card-icon" style="background:#f3efff;border-color:#d8c8ff;">🔤</div>
+        <h3>Alphabet A-Z</h3>
+        <p>Fun flashcards, gentle sounds & finger tracing.</p>
+        <span class="tag soon">Coming Soon</span>
+      </a>
+
+      <!-- Card 3: Dress Up Studio -->
+      <a href="#" class="game-card" data-category="dressup">
+        <div class="card-icon" style="background:#fff0f6;border-color:#ffd0e2;">👕</div>
+        <h3>Dress Up Studio</h3>
+        <p>Mix and match inclusive outfits, hair & accessories.</p>
+        <span class="tag soon">Coming Soon</span>
+      </a>
+
+      <!-- Card 4: Stories -->
+      <a href="#" class="game-card" data-category="stories">
+        <div class="card-icon" style="background:#fff7e6;border-color:#ffe0a3;">📖</div>
+        <h3>Kindness Stories</h3>
+        <p>Interactive mini stories with diverse friends.</p>
+        <span class="tag soon">Coming Soon</span>
+      </a>
+
+      <!-- Card 5: Care & Room -->
+      <a href="#" class="game-card" data-category="care">
+        <div class="card-icon" style="background:#eef7ff;border-color:#c9e2ff;">🏠</div>
+        <h3>My Room & Care</h3>
+        <p>Tidy up, eat healthy & care for cute pets.</p>
+        <span class="tag soon">Coming Soon</span>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- WOOD FOOTER (CREDITS) -->
+  <footer class="wood-footer">
+<img src="assets/main/footer-kids.png" alt="Kids sitting on the wooden shelf" class="footer-kids-img">
+    <div class="footer-badge">
+      <div style="display: inline-flex; align-items: center; gap: 8px; justify-content: center;">
+  <strong id="footerTitle">Created by Sama Mostafa</strong>
+  <button class="info-btn" style="width: 24px; height: 24px; font-size: 13px;" onclick="document.getElementById('creatorModal').style.display='flex'" title="About Sama Mostafa">i</button>
+</div>
+<span id="footerSub">Translation Student, Cairo University • 100% Safe & Ad-Free Kids World</span>    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.game-card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  const modalTranslations = {
+    en: {
+      dir: 'ltr',
+      title: '💛 Why Sparkle Kids Exists',
+      mission: 'Every child deserves a corner of the internet that feels like a warm hug — full of curiosity, laughter, and wonder, without sudden pop-ups, ads, or anything that could steal their innocence.',
+      about: 'I built Sparkle Kids with love because I know how overwhelming the online world can be for little eyes. I am Sama, a university student who simply wanted to give parents peace of mind and give children a gentle, 100% safe place to play, learn, and just be kids.',
+      btn: 'Thank you! 💛'
+    },
+    ar: {
+      dir: 'rtl',
+      title: '💛 ليه عملنا Sparkle Kids؟',
+      mission: 'كل طفل يستاهل ركن دافي على الإنترنت يشبه الحضن الآمن — مليان فضول وضحك وتعلّم، من غير أي إعلانات مزعجة أو روابط فجائية أو أي محتوى ممكن يؤذي براءته.',
+      about: 'بنيت Sparkle Kids بحب لأني عارفة قد إيه عالم الإنترنت بقى كبير ومقلق على عيون أطفالنا الصغيرة. أنا سما، طالبة جامعية كان كل حلمي إني أهدي كل أب وأم راحة البال، وأهدي كل طفل مكان لطيف وآمن 100% يلعب ويتعلم ويعيش طفولته فيه براحته.',
+      btn: 'شكراً لك! 💛'
+    },
+    fr: {
+      dir: 'ltr',
+      title: '💛 Pourquoi Sparkle Kids existe',
+      mission: 'Chaque enfant mérite un coin d’internet doux comme un câlin — rempli de curiosité, de rires et d’émerveillement, sans publicités ni rien qui puisse troubler son innocence.',
+      about: 'J’ai créé Sparkle Kids avec amour parce que je sais combien le monde en ligne peut être écrasant pour de petits yeux. Je suis Sama, une étudiante qui souhaitait simplement offrir aux parents la tranquillité d’esprit et aux enfants un lieu 100% sûr pour apprendre et s’amuser.',
+      btn: 'Merci ! 💛'
+    },
+    de: {
+      dir: 'ltr',
+      title: '💛 Warum es Sparkle Kids gibt',
+      mission: 'Jedes Kind verdient eine Ecke im Internet, die sich wie eine warme Umarmung anfühlt — voller Neugier, Lachen und Staunen, ganz ohne Werbung oder Dinge, die seine Unschuld stören könnten.',
+      about: 'Ich habe Sparkle Kids mit viel Liebe gebaut, weil ich weiß, wie überwältigend das Internet für kleine Kinderaugen sein kann. Ich bin Sama, eine Studentin, die Eltern einfach Ruhe und Kindern einen zu 100% sicheren Ort zum Spielen und Lernen schenken wollte.',
+      btn: 'Danke! 💛'
+    },
+    es: {
+      dir: 'ltr',
+      title: '💛 Por qué existe Sparkle Kids',
+      mission: 'Cada niño merece un rincón en internet que se sienta como un abrazo cálido — lleno de curiosidad, risas y asombro, sin anuncios ni nada que pueda robar su inocencia.',
+      about: 'Creé Sparkle Kids con mucho amor porque sé lo abrumador que puede ser el mundo en línea para unos ojos pequeños. Soy Sama, una estudiante universitaria que solo quería dar tranquilidad a los padres y un lugar 100% seguro para que los niños jueguen y aprendan.',
+      btn: '¡Gracias! 💛'
+    },
+    pl: {
+      dir: 'ltr',
+      title: '💛 Dlaczego powstało Sparkle Kids',
+      mission: 'Każde dziecko zasługuje na kącik w internecie, który jest jak ciepły uścisk — pełen ciekawości, śmiechu i radości, bez reklam i niczego, co mogłoby zakłócić jego niewinność.',
+      about: 'Stworzyłam Sparkle Kids z miłością, bo wiem, jak przytłaczający może być internet dla małych oczu. Jestem Sama, studentka, która po prostu chciała dać rodzicom spokój ducha, a dzieciom w 100% bezpieczne miejsce do zabawy i nauki.',
+      btn: 'Dziękuję! 💛'
+    },
+    zh: {
+      dir: 'ltr',
+      title: '💛 为什么会有 Sparkle Kids',
+      mission: '每个孩子都值得拥有一个像温暖拥抱一样的网络角落——充满好奇、欢笑与惊喜，没有突然弹出的广告，也没有任何可能伤害他们纯真的内容。',
+      about: '我怀着满满的爱创建了 Sparkle Kids，因为我知道网络世界对孩子们幼小的心灵来说有时过于复杂。我是 Sama，一名大学生，只想给父母一份安心，给孩子一个 100% 安全、快乐学习与玩耍的小天地。',
+      btn: '谢谢！💛'
+    },
+    ja: {
+      dir: 'ltr',
+      title: '💛 Sparkle Kids への想い',
+      mission: 'すべての子どもには、あたたかいハグのようなインターネットの居場所がふさわしい——広告や突然の画面もなく、好奇心と笑顔にあふれ、その無邪気さを守れる場所です。',
+      about: '小さな瞳にとってネットの世界がどれほど大変なものかを知っているからこそ、愛情を込めて Sparkle Kids を作りました。私はサマ。保護者の皆さまには安心を、子どもたちには 100% 安全に遊んで学べる場所を届けたいと願う大学生です。',
+      btn: 'ありがとう！💛'
+    }
+  };
+
+const homePageTranslations = {
+      en: {
+        subtitle: '100% Safe • No Ads • No Pop-Ups • Made for Kids',
+        filters: ['All', 'Learning', 'Dress Up', 'Stories', 'Care & Play'],
+        playNow: 'Play Now',
+        comingSoon: 'Coming Soon',
+        cards: {
+          colors: { title: 'Colors Tree', desc: 'Learn colors, explore examples & grow fruits on the tree.' },
+          ocean: { title: 'Ocean World', desc: 'Tap swimming fish & sea creatures to hear their names!' },
+          alphabet: { title: 'Alphabet A-Z', desc: 'Fun flashcards, gentle sounds & finger tracing.' },
+          dressup: { title: 'Dress Up Studio', desc: 'Mix and match inclusive outfits, hair & accessories.' }
+        },
+        footerTitle: 'Created by Sama Mostafa',
+        footerSub: 'Translation Student, Cairo University • 100% Safe & Ad-Free Kids World'
+      },
+      ar: {
+        subtitle: 'آمن 100% • بدون إعلانات • بدون نوافذ مزعجة • صُنع للأطفال',
+        filters: ['الكل', 'تعليم', 'تلبيس', 'قصص', 'رعاية ولعب'],
+        playNow: 'العب الآن',
+        comingSoon: 'قريباً',
+        cards: {
+          colors: { title: 'شجرة الألوان', desc: 'تعلّم الألوان، اكتشف الأمثلة، وازرع الفواكه على الشجرة.' },
+          ocean: { title: 'عالم المحيط', desc: 'اضغط على الأسماك والكائنات البحرية لسماع أسمائها!' },
+          alphabet: { title: 'Alphabet A-Z', desc: 'بطاقات ممتعة، أصوات هادئة، وتتبع الحروف (بالإنجليزية).' },
+          dressup: { title: 'استوديو التلبيس', desc: 'نسّق الملابس وتسريحات الشعر والإكسسوارات المتنوعة.' }
+        },
+        footerTitle: 'من تصميم سما مصطفى',
+        footerSub: 'طالبة ترجمة، جامعة القاهرة • عالم آمن 100% وخالي من الإعلانات'
+      },
+      fr: {
+        subtitle: '100% Sûr • Sans Pub • Sans Pop-Ups • Fait pour les Enfants',
+        filters: ['Tout', 'Apprendre', 'Habillage', 'Histoires', 'Jeux'],
+        playNow: 'Jouer',
+        comingSoon: 'Bientôt',
+        cards: {
+          colors: { title: 'Arbre des Couleurs', desc: 'Apprends les couleurs et fais pousser des fruits sur l’arbre.' },
+          ocean: { title: 'Monde Océanique', desc: 'Touche les poissons et animaux marins pour entendre leurs noms !' },
+          alphabet: { title: 'Alphabet A-Z', desc: 'Cartes amusantes, sons doux et tracé des lettres (en anglais).' },
+          dressup: { title: 'Studio Mode', desc: 'Combine des tenues, coiffures et accessoires variés.' }
+        },
+        footerTitle: 'Créé par Sama Mostafa',
+        footerSub: 'Étudiante en traduction, Université du Caire • 100% Sûr & Sans Pub'
+      },
+      de: {
+        subtitle: '100% Sicher • Keine Werbung • Keine Pop-Ups • Für Kinder',
+        filters: ['Alle', 'Lernen', 'Anziehen', 'Geschichten', 'Spielen'],
+        playNow: 'Spielen',
+        comingSoon: 'Bald',
+        cards: {
+          colors: { title: 'Farbenbaum', desc: 'Lerne Farben, entdecke Beispiele und lass Früchte wachsen.' },
+          ocean: { title: 'Ozeanwelt', desc: 'Tippe auf Fische und Meerestiere, um ihre Namen zu hören!' },
+          alphabet: { title: 'Alphabet A-Z', desc: 'Lustige Lernkarten, sanfte Klänge & Nachzeichnen (Englisch).' },
+          dressup: { title: 'Ankleidestudio', desc: 'Kombiniere Outfits, Frisuren und Accessoires.' }
+        },
+        footerTitle: 'Erstellt von Sama Mostafa',
+        footerSub: 'Übersetzungsstudentin, Universität Kairo • 100% Sicher & Werbefrei'
+      },
+      es: {
+        subtitle: '100% Seguro • Sin Anuncios • Sin Pop-Ups • Hecho para Niños',
+        filters: ['Todo', 'Aprender', 'Vestir', 'Cuentos', 'Jugar'],
+        playNow: 'Jugar',
+        comingSoon: 'Próximamente',
+        cards: {
+          colors: { title: 'Árbol de Colores', desc: 'Aprende colores, explora ejemplos y cultiva frutas.' },
+          ocean: { title: 'Mundo Marino', desc: '¡Toca los peces y animales marinos para oír sus nombres!' },
+          alphabet: { title: 'Alphabet A-Z', desc: 'Tarjetas divertidas, sonidos suaves y trazos (en inglés).' },
+          dressup: { title: 'Estudio de Moda', desc: 'Combina atuendos, peinados y accesorios.' }
+        },
+        footerTitle: 'Creado por Sama Mostafa',
+        footerSub: 'Estudiante de traducción, Universidad de El Cairo • 100% Seguro y Sin Anuncios'
+      },
+      pl: {
+        subtitle: '100% Bezpieczne • Bez Reklam • Dla Dzieci',
+        filters: ['Wszystkie', 'Nauka', 'Ubieranki', 'Bajki', 'Zabawa'],
+        playNow: 'Graj',
+        comingSoon: 'Wkrótce',
+        cards: {
+          colors: { title: 'Drzewo Kolorów', desc: 'Ucz się kolorów i hoduj owoce na drzewie.' },
+          ocean: { title: 'Świat Oceanu', desc: 'Kliknij rybki i zwierzątka morskie, aby usłyszeć ich nazwy!' },
+          alphabet: { title: 'Alphabet A-Z', desc: 'Zabawne fiszki, delikatne dźwięki i pisanie (po angielsku).' },
+          dressup: { title: 'Studio Mody', desc: 'Łącz ubrania, fryzury i dodatki.' }
+        },
+        footerTitle: 'Stworzone przez Samę Mostafę',
+        footerSub: 'Studentka tłumaczeń, Uniwersytet Kairski • 100% Bezpieczne & Bez Reklam'
+      },
+      zh: {
+        subtitle: '100% 安全 • 无广告 • 无弹窗 • 专为儿童打造',
+        filters: ['全部', '学习', '换装', '故事', '关爱与游戏'],
+        playNow: '开始玩',
+        comingSoon: '即将推出',
+        cards: {
+          colors: { title: '颜色树', desc: '学习颜色，探索示例并在树上种水果。' },
+          ocean: { title: '海洋世界', desc: '点击鱼儿和海洋生物，听它们的名字！' },
+          alphabet: { title: 'Alphabet A-Z', desc: '趣味单词卡、轻柔声音与描红（英语）。' },
+          dressup: { title: '换装工作室', desc: '自由搭配服装、发型和配饰。' }
+        },
+        footerTitle: '由 Sama Mostafa 创建',
+        footerSub: '开罗大学翻译专业学生 • 100% 安全无广告的儿童世界'
+      },
+      ja: {
+        subtitle: '100% 安全 • 広告なし • ポップアップなし • 子ども向け',
+        filters: ['すべて', 'まなび', 'きせかえ', 'おはなし', 'あそび'],
+        playNow: 'あそぶ',
+        comingSoon: 'もうすぐ',
+        cards: {
+          colors: { title: 'いろのき', desc: 'いろをまなんで、きにフルーツをそだてよう。' },
+          ocean: { title: 'うみのせかい', desc: 'さかなやうみのいきものをタップしてなまえをきこう！' },
+          alphabet: { title: 'Alphabet A-Z', desc: 'たのしいカード、やさしいおと、なぞりがき（えいご）。' },
+          dressup: { title: 'きせかえスタジオ', desc: 'おようふくやかみがた、アクセサリーをくみあわせよう。' }
+        },
+        footerTitle: '制作: Sama Mostafa',
+        footerSub: 'カイロ大学 翻訳学生 • 100% 安全で広告なしの子どもワールド'
+      }
+    };
+const creatorTranslations = {
+      en: {
+        dir: 'ltr',
+        title: '👩‍💻 About Sama Mostafa',
+        bio: 'English-Arabic Translation undergraduate (Class of 2028) at Cairo University’s Credit Hour Program (CHP). Trained in Simultaneous Interpretation at AUC and in CAT, Journalistic & Political Translation at MENA.',
+        certsHeading: '🎓 Certifications & Training:',
+        certs: [
+          'Graphic Design, Teacher & Canva Essentials — Canva Design School (Dec 2026)',
+          'Success Mindset, AI for Beginners & Unique Value Proposition — HP LIFE (2026)',
+          'Fundamentals of Digital Marketing — Google (2026)',
+          'CAT, E-Marketing, Journalistic & Political Translation — MENA (2025–2026)',
+          'Simultaneous Interpretation Labs — AUC',
+          'Gemini for Google Workspace, Google Docs & MS Excel — Google Cloud / Microsoft (Simplilearn, 2026)'
+        ],
+        btn: 'Close'
+      },
+      ar: {
+        dir: 'rtl',
+        title: '👩‍💻 عن سما مصطفى',
+        bio: 'طالبة ترجمة إنجليزي–عربي (دفعة 2028) بنظام الساعات المعتمدة بجامعة القاهرة (CHP). متدربة في الترجمة الفورية بالجامعة الأمريكية بالقاهرة (AUC)، وفي الترجمة الصحفية والسياسية والترجمة بمساعدة الحاسوب (CAT) بوكالة أنباء الشرق الأوسط (MENA).',
+        certsHeading: '🎓 الشهادات والتدريبات:',
+        certs: [
+          'Graphic Design و Teacher و Canva Essentials — Canva Design School (ديسمبر 2026)',
+          'Success Mindset و AI for Beginners و Unique Value Proposition — HP LIFE (2026)',
+          'أساسيات التسويق الرقمي — Google (2026)',
+          'الترجمة بمساعدة الحاسوب، التسويق الإلكتروني، والترجمة الصحفية والسياسية — MENA (2025–2026)',
+          'معامل الترجمة الفورية — الجامعة الأمريكية بالقاهرة (AUC)',
+          'Gemini for Google Workspace و Google Docs و MS Excel — Google Cloud / Microsoft (Simplilearn، 2026)'
+        ],
+        btn: 'إغلاق'
+      },
+      fr: {
+        dir: 'ltr',
+        title: '👩‍💻 À propos de Sama Mostafa',
+        bio: 'Étudiante en traduction anglais-arabe (promo 2028) à l’Université du Caire (CHP). Formée en interprétation simultanée à l’AUC et en TAO, traduction journalistique et politique à la MENA.',
+        certsHeading: '🎓 Certifications & Formations :',
+        certs: [
+          'Graphic Design, Teacher & Canva Essentials — Canva Design School (Déc. 2026)',
+          'Success Mindset, AI for Beginners & Unique Value Proposition — HP LIFE (2026)',
+          'Fondamentaux du Marketing Numérique — Google (2026)',
+          'TAO, E-Marketing, Traduction Journalistique & Politique — MENA (2025–2026)',
+          'Laboratoires d’Interprétation Simultanée — AUC',
+          'Gemini for Google Workspace, Google Docs & MS Excel — Google Cloud / Microsoft (Simplilearn, 2026)'
+        ],
+        btn: 'Fermer'
+      },
+      de: {
+        dir: 'ltr',
+        title: '👩‍💻 Über Sama Mostafa',
+        bio: 'Studentin für Englisch-Arabisch-Übersetzung (Jahrgang 2028) an der Universität Kairo (CHP). Ausgebildet im Simultandolmetschen an der AUC sowie in CAT, journalistischer & politischer Übersetzung bei MENA.',
+        certsHeading: '🎓 Zertifikate & Trainings:',
+        certs: [
+          'Graphic Design, Teacher & Canva Essentials — Canva Design School (Dez. 2026)',
+          'Success Mindset, AI for Beginners & Unique Value Proposition — HP LIFE (2026)',
+          'Grundlagen des digitalen Marketings — Google (2026)',
+          'CAT, E-Marketing, Journalistisches & Politisches Übersetzen — MENA (2025–2026)',
+          'Simultandolmetsch-Labore — AUC',
+          'Gemini for Google Workspace, Google Docs & MS Excel — Google Cloud / Microsoft (Simplilearn, 2026)'
+        ],
+        btn: 'Schließen'
+      },
+      es: {
+        dir: 'ltr',
+        title: '👩‍💻 Sobre Sama Mostafa',
+        bio: 'Estudiante de traducción inglés-árabe (promoción 2028) en la Universidad de El Cairo (CHP). Formada en interpretación simultánea en la AUC y en TAO, traducción periodística y política en MENA.',
+        certsHeading: '🎓 Certificaciones y Formación:',
+        certs: [
+          'Graphic Design, Teacher & Canva Essentials — Canva Design School (Dic. 2026)',
+          'Success Mindset, AI for Beginners & Unique Value Proposition — HP LIFE (2026)',
+          'Fundamentos de Marketing Digital — Google (2026)',
+          'TAO, E-Marketing, Traducción Periodística y Política — MENA (2025–2026)',
+          'Laboratorios de Interpretación Simultánea — AUC',
+          'Gemini for Google Workspace, Google Docs & MS Excel — Google Cloud / Microsoft (Simplilearn, 2026)'
+        ],
+        btn: 'Cerrar'
+      },
+      pl: {
+        dir: 'ltr',
+        title: '👩‍💻 O Samie Mostafie',
+        bio: 'Studentka tłumaczeń angielsko-arabskich (rocznik 2028) na Uniwersytecie Kairskim (CHP). Szkolona w tłumaczeniach symultanicznych na AUC oraz CAT, tłumaczeniach dziennikarskich i politycznych w MENA.',
+        certsHeading: '🎓 Certyfikaty i Szkolenia:',
+        certs: [
+          'Graphic Design, Teacher & Canva Essentials — Canva Design School (Gru. 2026)',
+          'Success Mindset, AI for Beginners & Unique Value Proposition — HP LIFE (2026)',
+          'Podstawy marketingu cyfrowego — Google (2026)',
+          'CAT, E-Marketing, Tłumaczenia Dziennikarskie i Polityczne — MENA (2025–2026)',
+          'Laboratoria Tłumaczeń Symultanicznych — AUC',
+          'Gemini for Google Workspace, Google Docs & MS Excel — Google Cloud / Microsoft (Simplilearn, 2026)'
+        ],
+        btn: 'Zamknij'
+      },
+      zh: {
+        dir: 'ltr',
+        title: '👩‍💻 关于 Sama Mostafa',
+        bio: '开罗大学英语-阿拉伯语翻译专业本科生（2028届，CHP）。曾于开罗美国大学（AUC）接受同声传译训练，并于中东通讯社（MENA）接受 CAT、新闻及政治翻译培训。',
+        certsHeading: '🎓 证书与培训：',
+        certs: [
+          'Graphic Design、Teacher 与 Canva Essentials — Canva Design School（2026年12月）',
+          'Success Mindset、AI for Beginners 与 Unique Value Proposition — HP LIFE（2026）',
+          '数字营销基础 — Google（2026）',
+          'CAT、电子营销、新闻及政治翻译 — MENA（2025–2026）',
+          '同声传译实验室培训 — AUC',
+          'Gemini for Google Workspace、Google Docs 与 MS Excel — Google Cloud / Microsoft（Simplilearn, 2026）'
+        ],
+        btn: '关闭'
+      },
+      ja: {
+        dir: 'ltr',
+        title: '👩‍💻 Sama Mostafa について',
+        bio: 'カイロ大学（CHP）英語・アラビア語翻訳専攻の学部生（2028年卒業予定）。AUCで同時通訳、MENAでCAT・報道・政治翻訳の実践トレーニングを修了。',
+        certsHeading: '🎓 資格・トレーニング：',
+        certs: [
+          'Graphic Design・Teacher・Canva Essentials — Canva Design School（2026年12月）',
+          'Success Mindset・AI for Beginners・Unique Value Proposition — HP LIFE（2026）',
+          'デジタルマーケティングの基礎 — Google（2026）',
+          'CAT・Eマーケティング・報道および政治翻訳 — MENA（2025–2026）',
+          '同時通訳ラボ実習 — AUC',
+          'Gemini for Google Workspace・Google Docs・MS Excel — Google Cloud / Microsoft（Simplilearn, 2026）'
+        ],
+        btn: '閉じる'
+      }
+    };
+    function applyHomeLang(lang) {
+      const t = modalTranslations[lang] || modalTranslations.en;
+      const p = homePageTranslations[lang] || homePageTranslations.en;
+
+      // Info Modal
+      document.getElementById('modalTitle').textContent = t.title;
+      document.getElementById('modalMission').textContent = t.mission;
+      document.getElementById('modalAbout').textContent = t.about;
+      document.getElementById('closeInfoBtn').textContent = t.btn;
+      document.getElementById('infoModalBox').setAttribute('dir', t.dir);
+
+      // Header subtitle
+      const subtitleEl = document.querySelector('.site-subtitle');
+      if (subtitleEl) subtitleEl.textContent = p.subtitle;
+
+      // Filter buttons
+      const filterBtns = document.querySelectorAll('#filterBar .filter-btn');
+      filterBtns.forEach((btn, idx) => {
+        if (p.filters[idx]) btn.textContent = p.filters[idx];
+      });
+
+      // Cards (Colors Tree, Ocean World, Alphabet A-Z, Dress Up Studio)
+      const cardKeys = ['colors', 'ocean', 'alphabet', 'dressup'];
+      const gameCards = document.querySelectorAll('#gamesGrid .game-card');
+      gameCards.forEach((card, idx) => {
+        const key = cardKeys[idx];
+        if (!key || !p.cards[key]) return;
+        const titleEl = card.querySelector('h2, h3, .game-title, .card-title');
+        const descEl = card.querySelector('p, .game-desc, .card-desc');
+        const actionEl = card.querySelector('a, button, .play-btn, .badge, .card-btn');
+        if (titleEl) titleEl.textContent = p.cards[key].title;
+        if (descEl) descEl.textContent = p.cards[key].desc;
+        if (actionEl) {
+          const txt = actionEl.textContent.trim();
+          if (txt.includes('Play') || txt.includes('العب') || txt.includes('Jouer') || txt.includes('Spielen') || txt.includes('Jugar') || txt.includes('Graj') || txt.includes('开始') || txt.includes('あそぶ')) {
+            actionEl.textContent = p.playNow;
+          } else {
+            actionEl.textContent = p.comingSoon;
+          }
+        }
+      });
+
+      // Footer
+      const ft = document.getElementById('footerTitle');
+      const fs = document.getElementById('footerSub');
+      if (ft) ft.textContent = p.footerTitle;
+      if (fs) fs.textContent = p.footerSub;
+// Creator modal
+      const c = creatorTranslations[lang] || creatorTranslations.en;
+      const cTitle = document.getElementById('creatorTitle');
+      const cBio = document.getElementById('creatorBio');
+      const cHead = document.getElementById('creatorCertsHeading');
+      const cList = document.getElementById('creatorCertsList');
+      const cBtn = document.getElementById('closeCreatorBtn');
+      const cBox = document.getElementById('creatorModalBox');
+      if (cTitle) cTitle.textContent = c.title;
+      if (cBio) cBio.textContent = c.bio;
+      if (cHead) cHead.textContent = c.certsHeading;
+      if (cList) cList.innerHTML = c.certs.map(item => `<li>${item}</li>`).join('');
+      if (cBtn) cBtn.textContent = c.btn;
+      if (cBox) cBox.setAttribute('dir', c.dir);
+      localStorage.setItem('sparkleLang', lang);
+    } </script>  <!-- CREATOR BIO & CERTIFICATES MODAL -->
+<div class="info-modal-overlay" id="creatorModal" onclick="if(event.target===this) this.style.display='none'">
+  <div class="info-modal" id="creatorModalBox">
+    <h2 id="creatorTitle">👩‍💻 About Sama Mostafa</h2>
+    <p id="creatorBio">
+      English-Arabic Translation undergraduate (Class of 2028) at Cairo University’s Credit Hour Program (CHP).
+    </p>
+    <div style="text-align: start; background: #f4faff; padding: 14px 18px; border-radius: 16px; margin: 14px 0; border: 2px solid #dceeff;">
+      <strong id="creatorCertsHeading" style="color:#1f4f78; display:block; margin-bottom:6px;">🎓 Certifications & Training:</strong>
+      <ul id="creatorCertsList" style="margin: 0; padding-inline-start: 20px; line-height: 1.7; font-size: 0.95rem;">
+        <li>Graphic Design, Teacher & Canva Essentials — Canva Design School (Dec 2026)</li>
+        <li>Success Mindset, AI for Beginners & Unique Value Proposition — HP LIFE (2026)</li>
+        <li>Fundamentals of Digital Marketing — Google (2026)</li>
+        <li>CAT, E-Marketing, Journalistic & Political Translation — MENA (2025–2026)</li>
+        <li>Simultaneous Interpretation Labs — AUC</li>
+        <li>Gemini for Google Workspace, Google Docs & MS Excel — Google Cloud / Microsoft (Simplilearn, 2026)</li>
+      </ul>
+    </div>
+
+</script>
+
+</body>
+</html>

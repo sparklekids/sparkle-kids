@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocean World - Sparkle Kids</title>
+<style>
+  :root {
+    --baby-blue: #b8e1ff;
+    --baby-blue-dark: #7cc0f5;
+    --text-main: #2d3e50;
+    --shadow: 0 8px 20px rgba(45, 62, 80, 0.18);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0a4c8a;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ===== TOP BAR ===== */
+  .top-bar {
+    width: 100%;
+    background-color: rgba(184, 225, 255, 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 5px solid var(--baby-blue-dark);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 25;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .back-btn {
+    background: #ffffff;
+    color: #1f4f78;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--baby-blue-dark);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+    white-space: nowrap;
+  }
+
+  .back-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .game-title {
+    font-size: clamp(1.15rem, 2.8vw, 1.65rem);
+    font-weight: 900;
+    color: #1f4f78;
+    text-align: center;
+  }
+
+  .lang-select {
+    background: #ffffff;
+    color: #1f4f78;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 2px solid var(--baby-blue-dark);
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  }
+
+  /* ===== INFO BUBBLE ===== */
+  .info-bubble {
+    position: absolute;
+    top: 78px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.94);
+    border: 3px solid #dceeff;
+    border-radius: 999px;
+    padding: 9px 26px;
+    font-size: clamp(1rem, 2.4vw, 1.3rem);
+    font-weight: 900;
+    color: #1f4f78;
+    z-index: 20;
+    box-shadow: var(--shadow);
+    text-align: center;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* ===== OCEAN STAGE ===== */
+  .ocean-stage {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    background: url('../assets/ocean//ocean.jpg') center/cover no-repeat, #1d86d8;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  /* ===== WATER RIPPLE ===== */
+  .ripple {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%) scale(0);
+    animation: rippleEffect 0.85s ease-out forwards;
+    pointer-events: none;
+    z-index: 15;
+  }
+
+  @keyframes rippleEffect {
+    0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(5.5); opacity: 0; }
+  }
+
+  /* ===== INTERACTIVE BUBBLES ===== */
+  .bubble {
+    position: absolute;
+    bottom: -35px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.92), rgba(255,255,255,0.18));
+    border: 1.5px solid rgba(255,255,255,0.75);
+    cursor: pointer;
+    z-index: 10;
+    animation: floatUp linear forwards;
+  }
+
+  .bubble:hover {
+    border-color: #ffffff;
+    box-shadow: 0 0 10px rgba(255,255,255,0.8);
+  }
+
+  .bubble.popped {
+    animation: bubblePop 0.22s ease-out forwards !important;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) translateX(0); opacity: 0.75; }
+    50% { transform: translateY(-45vh) translateX(14px); opacity: 0.9; }
+    100% { transform: translateY(-105vh) translateX(-10px); opacity: 0; }
+  }
+
+  @keyframes bubblePop {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.55); opacity: 0.7; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+
+  /* ===== SEA CREATURES BASE ===== */
+  .creature {
+    position: absolute;
+    object-fit: contain;
+    cursor: pointer;
+    user-select: none;
+    z-index: 5;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.28));
+    transition: filter 0.2s ease;
+    will-change: left, transform;
+  }
+
+  .creature:hover {
+    filter: drop-shadow(0 0 14px rgba(255,255,255,0.95));
+  }
+
+  .coral-decor {
+    z-index: 3;
+    pointer-events: auto;
+  }
+
+  /* ===== STATIONARY / SPECIAL ANIMATIONS ===== */
+  @keyframes jellyRise {
+    0% { bottom: -140px; opacity: 0; transform: translateX(0) rotate(-4deg); }
+    12% { opacity: 1; }
+    35% { transform: translateX(18px) rotate(5deg); }
+    65% { transform: translateX(-16px) rotate(-5deg); }
+    88% { opacity: 1; }
+    100% { bottom: 105%; opacity: 0; transform: translateX(8px) rotate(3deg); }
+  }
+
+  @keyframes crabWalk {
+    0% { left: 10%; transform: rotate(-4deg); }
+    25% { transform: rotate(4deg); }
+    50% { left: 72%; transform: rotate(-4deg); }
+    75% { transform: rotate(4deg); }
+    100% { left: 10%; transform: rotate(-4deg); }
+  }
+
+  @keyframes octopusFloat {
+    0%, 100% { transform: translateY(0px) rotate(-5deg); }
+    50% { transform: translateY(-22px) rotate(5deg); }
+  }
+
+  @keyframes starfishSway {
+    0%, 100% { transform: translateX(0px) rotate(-8deg); }
+    50% { transform: translateX(22px) rotate(8deg); }
+  }
+
+  /* ===== SIZES ===== */
+  .size-whale { width: 215px; height: auto; }
+  .size-shark { width: 185px; height: auto; }
+  .size-orca { width: 170px; height: auto; }
+  .size-dolphin { width: 150px; height: auto; }
+  .size-turtle { width: 120px; height: auto; }
+  .size-squid { width: 115px; height: auto; }
+  .size-octopus { width: 125px; height: auto; }
+  .size-jelly { width: 100px; height: auto; }
+  .size-crab { width: 105px; height: auto; }
+  .size-fish { width: 88px; height: auto; }
+  .size-floor { width: 82px; height: auto; }
+  .size-coral { width: 340px; height: auto; }
+
+  /* Glow instead of stopping animation so jellyfish/crab never jump */
+  .pulse-pop {
+    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 1)) brightness(1.18) !important;
+  }
+</style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <a href="../index.html" class="back-btn" id="backBtn">⬅ Back</a>
+    <h1 class="game-title" id="gameTitle">🌊 Ocean World</h1>
+    <select id="langSelect" class="lang-select" aria-label="Language">
+      <option value="en">🇬🇧 English</option>
+      <option value="ar">🇪🇬 العربية</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="pl">🇵🇱 Polski</option>
+      <option value="zh">🇨🇳 中文</option>
+      <option value="ja">🇯🇵 日本語</option>
+    </select>
+  </header>
+
+  <div class="info-bubble" id="infoBubble">Tap any sea creature or pop the bubbles! 🐠</div>
+
+  <main class="ocean-stage" id="oceanStage">
+
+    <!-- CORAL (Bigger coral decor on floor, clickable!) -->
+    <img src="../assets/ocean//coral.png" alt="Coral" class="creature size-coral coral-decor"
+         style="bottom: -10px; left: 14%;"
+         onclick="tapStatic(event, this, 'coral')">
+    <img src="../assets/ocean//coral.png" alt="Coral" class="creature size-coral coral-decor"
+         style="bottom: -10px; right: 14%; transform: scaleX(-1);"
+         onclick="tapStatic(event, this, 'coral')">
+
+    <!-- SWIMMING CREATURES (JS dashes off-screen & returns smoothly!) -->
+    <img src="../assets/ocean//bluewhale.png" alt="Blue whale" class="creature size-whale swimmer"
+         data-key="bluewhale" data-dir="1" data-speed="0.8" data-top="11">
+
+    <img src="../assets/ocean//shark.png" alt="Shark" class="creature size-shark swimmer"
+         data-key="shark" data-dir="-1" data-speed="1.35" data-top="22">
+
+    <img src="../assets/ocean//orca.png" alt="Orca" class="creature size-orca swimmer"
+         data-key="orca" data-dir="-1" data-speed="1.15" data-top="31">
+
+    <img src="../assets/ocean//dolphin.png" alt="Dolphin" class="creature size-dolphin swimmer"
+         data-key="dolphin" data-dir="1" data-speed="1.45" data-top="40">
+
+    <img src="../assets/ocean//turtle.png" alt="Turtle" class="creature size-turtle swimmer"
+         data-key="turtle" data-dir="1" data-speed="0.7" data-top="58">
+
+    <img src="../assets/ocean//squid.png" alt="Squid" class="creature size-squid swimmer"
+         data-key="squid" data-dir="1" data-speed="1.15" data-top="48">
+
+    <img src="../assets/ocean//bluefish.png" alt="Blue fish" class="creature size-fish swimmer"
+         data-key="bluefish" data-dir="1" data-speed="1.5" data-top="26">
+
+    <img src="../assets/ocean//redfish.png" alt="Red fish" class="creature size-fish swimmer"
+         data-key="redfish" data-dir="-1" data-speed="1.7" data-top="63">
+
+    <img src="../assets/ocean//yellow fish.png" alt="Yellow fish" class="creature size-fish swimmer"
+         data-key="yellowfish" data-dir="1" data-speed="1.35" data-top="70">
+
+    <img src="../assets/ocean//greenfish.png" alt="Green fish" class="creature size-fish swimmer"
+         data-key="greenfish" data-dir="-1" data-speed="1.25" data-top="35">
+
+    <img src="../assets/ocean//orangefish.png" alt="Orange fish" class="creature size-fish swimmer"
+         data-key="orangefish" data-dir="1" data-speed="1.55" data-top="52">
+
+    <!-- JELLYFISH (two rising from bottom to top & fading out) -->
+    <img src="../assets/ocean//pinkjellyfish.png" alt="Pink jellyfish" class="creature size-jelly"
+         style="left: 26%; animation: jellyRise 11s ease-in-out infinite;"
+         onclick="tapStatic(event, this, 'pinkjellyfish')">
+
+    <img src="../assets/ocean//pinkjellyfish.png" alt="Pink jellyfish" class="creature size-jelly"
+         style="right: 14%; animation: jellyRise 13s ease-in-out infinite; animation-delay: -5.5s;"
+         onclick="tapStatic(event, this, 'pinkjellyfish')">
+
+    <!-- FLOOR: Octopus (floating), Crab (walking smoothly), Starfish (swaying), Shell -->
+    <img src="../assets/ocean//octopus.png" alt="Octopus" class="creature size-octopus"
+         style="bottom: 24px; left: 38%; animation: octopusFloat 3.6s ease-in-out infinite;"
+         onclick="tapStatic(event, this, 'octopus')">
+
+    <img src="../assets/ocean//redcrab.png" alt="Red crab" class="creature size-crab"
+         style="bottom: 14px; animation: crabWalk 14s linear infinite;"
+         onclick="tapStatic(event, this, 'redcrab')">
+
+    <img src="../assets/ocean//starfish.png" alt="Starfish" class="creature size-floor"
+         style="bottom: 14px; left: 6%; animation: starfishSway 4s ease-in-out infinite;"
+         onclick="tapStatic(event, this, 'starfish')">
+
+    <img src="../assets/ocean//shell.png" alt="Shell" class="creature size-floor"
+         style="bottom: 12px; right: 8%;"
+         onclick="tapStatic(event, this, 'shell')">
+
+  </main>
+
+  <script>
+    const oceanStage = document.getElementById('oceanStage');
+    const infoBubble = document.getElementById('infoBubble');
+    const gameTitle = document.getElementById('gameTitle');
+    const backBtn = document.getElementById('backBtn');
+    const langSelect = document.getElementById('langSelect');
+
+    // ===== TRANSLATIONS (8 LANGUAGES) =====
+    const i18n = {
+      en: {
+        voiceLang: 'en-US',
+        title: '🌊 Ocean World',
+        back: '⬅ Back',
+        hint: 'Tap any sea creature or pop the bubbles! 🐠',
+        names: {
+          bluewhale: 'Blue whale', shark: 'Shark', orca: 'Orca', dolphin: 'Dolphin',
+          turtle: 'Turtle', squid: 'Squid', octopus: 'Octopus',
+          bluefish: 'Blue fish', redfish: 'Red fish', yellowfish: 'Yellow fish',
+          greenfish: 'Green fish', orangefish: 'Orange fish',
+          pinkjellyfish: 'Pink jellyfish', redcrab: 'Red crab',
+          starfish: 'Starfish', shell: 'Shell', coral: 'Coral'
+        }
+      },
+      ar: {
+        voiceLang: 'ar-SA',
+        title: '🌊 عالم المحيط',
+        back: '⬅ رجوع',
+        hint: 'اضغط على أي كائن بحري أو فرقع الفقاقيع! 🐠',
+        names: {
+          bluewhale: 'حوت أزرق', shark: 'سمكة قرش', orca: 'أوركا', dolphin: 'دولفين',
+          turtle: 'سلحفاة', squid: 'حبار', octopus: 'أخطبوط',
+          bluefish: 'سمكة زرقاء', redfish: 'سمكة حمراء', yellowfish: 'سمكة صفراء',
+          greenfish: 'سمكة خضراء', orangefish: 'سمكة برتقالية',
+          pinkjellyfish: 'قنديل بحر وردي', redcrab: 'سلطعون أحمر',
+          starfish: 'نجمة البحر', shell: 'صدفة', coral: 'شعب مرجانية'
+        }
+      },
+      fr: {
+        voiceLang: 'fr-FR',
+        title: '🌊 Monde Océanique',
+        back: '⬅ Retour',
+        hint: 'Touche un animal marin ou éclate les bulles ! 🐠',
+        names: {
+          bluewhale: 'Baleine bleue', shark: 'Requin', orca: 'Orque', dolphin: 'Dauphin',
+          turtle: 'Tortue', squid: 'Calmar', octopus: 'Pieuvre',
+          bluefish: 'Poisson bleu', redfish: 'Poisson rouge', yellowfish: 'Poisson jaune',
+          greenfish: 'Poisson vert', orangefish: 'Poisson orange',
+          pinkjellyfish: 'Méduse rose', redcrab: 'Crabe rouge',
+          starfish: 'Étoile de mer', shell: 'Coquillage', coral: 'Corail'
+        }
+      },
+      de: {
+        voiceLang: 'de-DE',
+        title: '🌊 Ozeanwelt',
+        back: '⬅ Zurück',
+        hint: 'Tippe auf ein Meerestier oder lass Blasen platzen! 🐠',
+        names: {
+          bluewhale: 'Blauwal', shark: 'Hai', orca: 'Orca', dolphin: 'Delfin',
+          turtle: 'Schildkröte', squid: 'Tintenfisch', octopus: 'Oktopus',
+          bluefish: 'Blauer Fisch', redfish: 'Roter Fisch', yellowfish: 'Gelber Fisch',
+          greenfish: 'Grüner Fisch', orangefish: 'Oranger Fisch',
+          pinkjellyfish: 'Rosa Qualle', redcrab: 'Rote Krabbe',
+          starfish: 'Seestern', shell: 'Muschel', coral: 'Koralle'
+        }
+      },
+      es: {
+        voiceLang: 'es-ES',
+        title: '🌊 Mundo Marino',
+        back: '⬅ Volver',
+        hint: '¡Toca un animal marino o explota las burbujas! 🐠',
+        names: {
+          bluewhale: 'Ballena azul', shark: 'Tiburón', orca: 'Orca', dolphin: 'Delfín',
+          turtle: 'Tortuga', squid: 'Calamar', octopus: 'Pulpo',
+          bluefish: 'Pez azul', redfish: 'Pez rojo', yellowfish: 'Pez amarillo',
+          greenfish: 'Pez verde', orangefish: 'Pez naranja',
+          pinkjellyfish: 'Medusa rosa', redcrab: 'Cangrejo rojo',
+          starfish: 'Estrella de mar', shell: 'Concha', coral: 'Coral'
+        }
+      },
+      pl: {
+        voiceLang: 'pl-PL',
+        title: '🌊 Świat Oceanu',
+        back: '⬅ Wstecz',
+        hint: 'Kliknij zwierzątko morskie lub przebij bąbelki! 🐠',
+        names: {
+          bluewhale: 'Płetwal błękitny', shark: 'Rekin', orca: 'Orka', dolphin: 'Delfin',
+          turtle: 'Żółw', squid: 'Kałamarnica', octopus: 'Ośmiornica',
+          bluefish: 'Niebieska rybka', redfish: 'Czerwona rybka', yellowfish: 'Żółta rybka',
+          greenfish: 'Zielona rybka', orangefish: 'Pomarańczowa rybka',
+          pinkjellyfish: 'Różowa meduza', redcrab: 'Czerwony krab',
+          starfish: 'Rozgwiazda', shell: 'Muszla', coral: 'Koralowiec'
+        }
+      },
+      zh: {
+        voiceLang: 'zh-CN',
+        title: '🌊 海洋世界',
+        back: '⬅ 返回',
+        hint: '点击海洋生物或戳破泡泡吧！🐠',
+        names: {
+          bluewhale: '蓝鲸', shark: '鲨鱼', orca: '虎鲸', dolphin: '海豚',
+          turtle: '海龟', squid: '鱿鱼', octopus: '章鱼',
+          bluefish: '蓝鱼', redfish: '红鱼', yellowfish: '黄鱼',
+          greenfish: '绿鱼', orangefish: '橙鱼',
+          pinkjellyfish: '粉色水母', redcrab: '红螃蟹',
+          starfish: '海星', shell: '贝壳', coral: '珊瑚'
+        }
+      },
+      ja: {
+        voiceLang: 'ja-JP',
+        title: '🌊 うみのせかい',
+        back: '⬅ もどる',
+        hint: 'うみのいきものをタップするか、あわをわってね！🐠',
+        names: {
+          bluewhale: 'シロナガスクジラ', shark: 'サメ', orca: 'シャチ', dolphin: 'イルカ',
+          turtle: 'ウミガメ', squid: 'イカ', octopus: 'タコ',
+          bluefish: 'あおいさかな', redfish: 'あかいさかな', yellowfish: 'きいろいさかな',
+          greenfish: 'みどりのさかな', orangefish: 'オレンジのさかな',
+          pinkjellyfish: 'ピンクのクラゲ', redcrab: 'あかいカニ',
+          starfish: 'ヒトデ', shell: 'かいがら', coral: 'サンゴ'
+        }
+      }
+    };
+
+    let currentLang = 'en';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+      gameTitle.textContent = t.title;
+      backBtn.textContent = t.back;
+      infoBubble.textContent = t.hint;
+    }
+
+    langSelect.addEventListener('change', (e) => {
+      applyLanguage(e.target.value);
+    });
+
+    // ===== SPEECH (Faster, prefers local voice) =====
+    let cachedVoices = [];
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+        }
+        const msg = new SpeechSynthesisUtterance(text);
+        const targetLang = i18n[currentLang].voiceLang;
+        const langPrefix = targetLang.split('-')[0];
+        const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+        const bestVoice =
+          voices.find(v => v.lang === targetLang && v.localService) ||
+          voices.find(v => v.lang === targetLang) ||
+          voices.find(v => v.lang.startsWith(langPrefix));
+        if (bestVoice) msg.voice = bestVoice;
+        msg.lang = targetLang;
+        msg.rate = 1.05;
+        msg.pitch = 1.05;
+        window.speechSynthesis.speak(msg);
+      }
+    }
+
+    // ===== SOUNDS =====
+    let audioCtx;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioCtx;
+    }
+
+    function playWaterBloop() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+
+        const osc1 = ctx.createOscillator();
+        const gain1 = ctx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(300, now);
+        osc1.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+        gain1.gain.setValueAtTime(0.01, now);
+        gain1.gain.linearRampToValueAtTime(0.14, now + 0.02);
+        gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc1.connect(gain1);
+        gain1.connect(ctx.destination);
+        osc1.start(now);
+        osc1.stop(now + 0.13);
+
+        const osc2 = ctx.createOscillator();
+        const gain2 = ctx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(480, now + 0.08);
+        osc2.frequency.exponentialRampToValueAtTime(920, now + 0.17);
+        gain2.gain.setValueAtTime(0.01, now + 0.08);
+        gain2.gain.linearRampToValueAtTime(0.1, now + 0.1);
+        gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        osc2.connect(gain2);
+        gain2.connect(ctx.destination);
+        osc2.start(now + 0.08);
+        osc2.stop(now + 0.21);
+      } catch (e) {}
+    }
+
+    function playBubblePop() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(1150, now + 0.06);
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } catch (e) {}
+    }
+
+    function createRipple(x, y) {
+      const ripple = document.createElement('div');
+      ripple.className = 'ripple';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      oceanStage.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 850);
+    }
+
+    oceanStage.addEventListener('click', (e) => {
+      const rect = oceanStage.getBoundingClientRect();
+      createRipple(e.clientX - rect.left, e.clientY - rect.top);
+      playWaterBloop();
+    });
+
+    // ===== TAP STATIONARY CREATURES =====
+    function tapStatic(e, el, key) {
+      e.stopPropagation();
+      const rect = oceanStage.getBoundingClientRect();
+      createRipple(e.clientX - rect.left, e.clientY - rect.top);
+      playWaterBloop();
+
+      const label = i18n[currentLang].names[key];
+      infoBubble.textContent = label + '!';
+      speakText(label);
+
+      el.classList.add('pulse-pop');
+      setTimeout(() => el.classList.remove('pulse-pop'), 350);
+    }
+
+    // ===== SWIMMERS ENGINE (DASH OFF-SCREEN & RETURN FROM OTHER SIDE) =====
+    const swimmers = Array.from(document.querySelectorAll('.swimmer')).map((el, i) => {
+      const dir = parseInt(el.dataset.dir, 10);
+      const baseSpeed = parseFloat(el.dataset.speed);
+      const topPct = parseFloat(el.dataset.top);
+      const stageW = window.innerWidth;
+      const startX = (i * 170) % Math.max(stageW, 600);
+
+      el.style.top = topPct + '%';
+      const obj = {
+        el,
+        key: el.dataset.key,
+        dir,
+        baseSpeed,
+        speedBoost: 1,
+        x: startX,
+        wavePhase: i * 1.1
+      };
+
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const rect = oceanStage.getBoundingClientRect();
+        createRipple(e.clientX - rect.left, e.clientY - rect.top);
+        playWaterBloop();
+
+        const label = i18n[currentLang].names[obj.key];
+        infoBubble.textContent = label + '!';
+        speakText(label);
+
+        obj.speedBoost = 7.5;
+      });
+
+      return obj;
+    });
+
+    function animateSwimmers() {
+      const stageW = oceanStage.clientWidth;
+      swimmers.forEach(s => {
+        s.wavePhase += 0.03 * (s.speedBoost > 1 ? 1.8 : 1);
+        s.x += s.dir * s.baseSpeed * s.speedBoost;
+
+        const w = s.el.offsetWidth || 120;
+        if (s.dir === 1 && s.x > stageW + 60) {
+          s.x = -w - 40;
+          s.speedBoost = 1;
+        } else if (s.dir === -1 && s.x < -w - 60) {
+          s.x = stageW + 40;
+          s.speedBoost = 1;
+        }
+
+        const bobY = Math.sin(s.wavePhase) * 8;
+        s.el.style.left = s.x + 'px';
+        s.el.style.transform = `scaleX(${s.dir === 1 ? 1 : -1}) translateY(${bobY}px)`;
+      });
+      requestAnimationFrame(animateSwimmers);
+    }
+    animateSwimmers();
+
+    // ===== INTERACTIVE BUBBLES =====
+    function spawnSingleBubble() {
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      const size = 20 + Math.random() * 24;
+      b.style.width = size + 'px';
+      b.style.height = size + 'px';
+      b.style.left = (5 + Math.random() * 90) + '%';
+      const duration = 6 + Math.random() * 7;
+      b.style.animationDuration = duration + 's';
+
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playBubblePop();
+        b.classList.add('popped');
+        setTimeout(() => b.remove(), 230);
+      });
+
+      oceanStage.appendChild(b);
+      setTimeout(() => {
+        if (b.parentNode) b.remove();
+      }, duration * 1000 + 200);
+    }
+
+    for (let i = 0; i < 8; i++) {
+      setTimeout(spawnSingleBubble, i * 450);
+    }
+    setInterval(spawnSingleBubble, 900);
+  </script>
+
+</body>
+</html>
