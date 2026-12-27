@@ -108,7 +108,6 @@
     overflow: hidden;
   }
 
-  /* Grass filling the stage cleanly */
   .grass-img {
     position: absolute;
     bottom: 0;
@@ -121,7 +120,6 @@
     pointer-events: none;
   }
 
-  /* Real PNG Tree */
   .tree-wrapper {
     position: relative;
     width: 280px;
@@ -141,7 +139,6 @@
     pointer-events: none;
   }
 
-  /* Where fruits hang on the tree */
   .canopy {
     position: absolute;
     top: 20px;
@@ -169,7 +166,6 @@
     100% { transform: scale(1); }
   }
 
-  /* Gentle swaying left & right for fruits */
   .fruit-img {
     width: 40px;
     height: 40px;
@@ -330,55 +326,55 @@
     <!-- ALL FRUITS BUTTONS -->
     <div class="fruits-grid">
       <button class="fruit-card" onclick="pickFruit('Apple', 'Red', '#ff595e', 'apple.png')">
-        <img src="../assets/fruits/apple.png" alt="Apple">
+        <img src="../assets/fruits/apple.png" alt="Apple" loading="lazy">
         <span class="f-name">Apple</span>
         <span class="f-color" style="background:#ff595e;">Red</span>
       </button>
 
       <button class="fruit-card" onclick="pickFruit('Strawberry', 'Red', '#ff595e', 'strawberry.png')">
-        <img src="../assets/fruits/strawberry.png" alt="Strawberry">
+        <img src="../assets/fruits/strawberry.png" alt="Strawberry" loading="lazy">
         <span class="f-name">Strawberry</span>
         <span class="f-color" style="background:#ff595e;">Red</span>
       </button>
 
       <button class="fruit-card" onclick="pickFruit('Orange', 'Orange', '#ff924c', 'orange.png')">
-        <img src="../assets/fruits/orange.png" alt="Orange">
+        <img src="../assets/fruits/orange.png" alt="Orange" loading="lazy">
         <span class="f-name">Orange</span>
         <span class="f-color" style="background:#ff924c;">Orange</span>
       </button>
 
       <button class="fruit-card" onclick="pickFruit('Pineapple', 'Yellow', '#d4a000', 'pineapple.png')">
-        <img src="../assets/fruits/pineapple.png" alt="Pineapple">
+        <img src="../assets/fruits/pineapple.png" alt="Pineapple" loading="lazy">
         <span class="f-name">Pineapple</span>
         <span class="f-color" style="background:#ffd43b; color:#4a3b00;">Yellow</span>
       </button>
 
       <button class="fruit-card" onclick="pickFruit('Pear', 'Green', '#51cf66', 'pear.png')">
-        <img src="../assets/fruits/pear.png" alt="Pear">
+        <img src="../assets/fruits/pear.png" alt="Pear" loading="lazy">
         <span class="f-name">Pear</span>
         <span class="f-color" style="background:#51cf66;">Green</span>
       </button>
 
       <button class="fruit-card" onclick="pickFruit('Kiwi', 'Green', '#51cf66', 'kiwi.png')">
-        <img src="../assets/fruits/kiwi.png" alt="Kiwi">
+        <img src="../assets/fruits/kiwi.png" alt="Kiwi" loading="lazy">
         <span class="f-name">Kiwi</span>
         <span class="f-color" style="background:#51cf66;">Green</span>
       </button>
 
       <button class="fruit-card" onclick="pickFruit('Blueberry', 'Blue', '#339af0', 'blueberry.png')">
-        <img src="../assets/fruits/blueberry.png" alt="Blueberry">
+        <img src="../assets/fruits/blueberry.png" alt="Blueberry" loading="lazy">
         <span class="f-name">Blueberry</span>
         <span class="f-color" style="background:#339af0;">Blue</span>
       </button>
 
       <button class="fruit-card" onclick="pickFruit('Grapes', 'Purple', '#9775fa', 'grapes.png')">
-        <img src="../assets/fruits/grapes.png" alt="Grapes">
+        <img src="../assets/fruits/grapes.png" alt="Grapes" loading="lazy">
         <span class="f-name">Grapes</span>
         <span class="f-color" style="background:#9775fa;">Purple</span>
       </button>
 
       <button class="fruit-card" onclick="pickFruit('Dragonfruit', 'Pink', '#f783ac', 'dragonfruit.png')">
-        <img src="../assets/fruits/dragonfruit.png" alt="Dragonfruit">
+        <img src="../assets/fruits/dragonfruit.png" alt="Dragonfruit" loading="lazy">
         <span class="f-name">Dragonfruit</span>
         <span class="f-color" style="background:#f783ac;">Pink</span>
       </button>
@@ -393,7 +389,7 @@
     const treeWrapper = document.getElementById('treeWrapper');
     const colorNameEl = document.getElementById('colorName');
     const colorExampleEl = document.getElementById('colorExample');
-// تحميل الأصوات بدري أول ما الصفحة تفتح
+
     let cachedVoices = [];
     function loadVoices() {
       if ('speechSynthesis' in window) {
@@ -404,56 +400,59 @@
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = loadVoices;
     }
+
     function speakText(text) {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
+      if (!('speechSynthesis' in window)) return;
+
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      if (synth.paused) synth.resume();
+
+      setTimeout(() => {
         const msg = new SpeechSynthesisUtterance(text);
-        const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();        
-const bestVoice =
+        const voices = cachedVoices.length ? cachedVoices : synth.getVoices();
+        const bestVoice =
           voices.find(v => v.lang === 'en-US' && v.name.includes('Natural')) ||
           voices.find(v => v.lang === 'en-US' && (v.name.includes('Aria') || v.name.includes('Ana') || v.name.includes('Jenny'))) ||
+          voices.find(v => v.lang === 'en-US') ||
           voices.find(v => v.lang.startsWith('en'));
+
         if (bestVoice) msg.voice = bestVoice;
         msg.lang = 'en-US';
         msg.rate = 0.88;
         msg.pitch = 1.05;
-        window.speechSynthesis.speak(msg);
-      }
+        synth.speak(msg);
+      }, 50);
     }
 
     function pickFruit(fruitName, colorName, hex, imgFile) {
-      const phrase = colorName + ' ' + fruitName.toLowerCase() + '!';
+      const displayPhrase = colorName + ' ' + fruitName.toLowerCase() + '!';
+      const speakPhrase = colorName + ' ' + fruitName.toLowerCase();
 
-      // Update info box
       colorNameEl.textContent = colorName;
       colorNameEl.style.color = hex;
-      colorExampleEl.textContent = phrase;
+      colorExampleEl.textContent = displayPhrase;
 
-      // Speak color & fruit
-      speakText(phrase);
+      speakText(speakPhrase);
 
-      // Bounce tree animation
       treeWrapper.classList.remove('bounce');
       void treeWrapper.offsetWidth;
       treeWrapper.classList.add('bounce');
 
-      // Add real fruit PNG to the tree (max 12 so it stays neat)
       if (canopy.children.length >= 12) {
         canopy.removeChild(canopy.firstChild);
       }
       const fruit = document.createElement('img');
       fruit.src = '../assets/fruits/' + imgFile;
-      fruit.alt = phrase;
+      fruit.alt = displayPhrase;
       fruit.className = 'fruit-img';
-
-      // Random slight delay so fruits sway naturally at different times
       fruit.style.animationDelay = '0s, ' + (Math.random() * 1.5).toFixed(2) + 's';
 
       fruit.onclick = () => {
         colorNameEl.textContent = colorName;
         colorNameEl.style.color = hex;
-        colorExampleEl.textContent = phrase;
-        speakText(phrase);
+        colorExampleEl.textContent = displayPhrase;
+        speakText(speakPhrase);
       };
       canopy.appendChild(fruit);
     }

@@ -107,7 +107,7 @@
     position: relative;
     flex: 1;
     width: 100%;
-    background: url('../assets/ocean//ocean.jpg') center/cover no-repeat, #1d86d8;
+    background: url('../assets/ocean/ocean.jpg') center/cover no-repeat, #1d86d8;
     overflow: hidden;
     cursor: pointer;
   }
@@ -228,7 +228,6 @@
   .size-floor { width: 82px; height: auto; }
   .size-coral { width: 340px; height: auto; }
 
-  /* Glow instead of stopping animation so jellyfish/crab never jump */
   .pulse-pop {
     filter: drop-shadow(0 0 18px rgba(255, 255, 255, 1)) brightness(1.18) !important;
   }
@@ -256,71 +255,71 @@
 
   <main class="ocean-stage" id="oceanStage">
 
-    <!-- CORAL (Bigger coral decor on floor, clickable!) -->
-    <img src="../assets/ocean//coral.png" alt="Coral" class="creature size-coral coral-decor"
+    <!-- CORAL -->
+    <img src="../assets/ocean/coral.png" alt="Coral" class="creature size-coral coral-decor"
          style="bottom: -10px; left: 14%;"
          onclick="tapStatic(event, this, 'coral')">
-    <img src="../assets/ocean//coral.png" alt="Coral" class="creature size-coral coral-decor"
+    <img src="../assets/ocean/coral.png" alt="Coral" class="creature size-coral coral-decor"
          style="bottom: -10px; right: 14%; transform: scaleX(-1);"
          onclick="tapStatic(event, this, 'coral')">
 
-    <!-- SWIMMING CREATURES (JS dashes off-screen & returns smoothly!) -->
-    <img src="../assets/ocean//bluewhale.png" alt="Blue whale" class="creature size-whale swimmer"
+    <!-- SWIMMING CREATURES -->
+    <img src="../assets/ocean/bluewhale.png" alt="Blue whale" class="creature size-whale swimmer"
          data-key="bluewhale" data-dir="1" data-speed="0.8" data-top="11">
 
-    <img src="../assets/ocean//shark.png" alt="Shark" class="creature size-shark swimmer"
+    <img src="../assets/ocean/shark.png" alt="Shark" class="creature size-shark swimmer"
          data-key="shark" data-dir="-1" data-speed="1.35" data-top="22">
 
-    <img src="../assets/ocean//orca.png" alt="Orca" class="creature size-orca swimmer"
+    <img src="../assets/ocean/orca.png" alt="Orca" class="creature size-orca swimmer"
          data-key="orca" data-dir="-1" data-speed="1.15" data-top="31">
 
-    <img src="../assets/ocean//dolphin.png" alt="Dolphin" class="creature size-dolphin swimmer"
+    <img src="../assets/ocean/dolphin.png" alt="Dolphin" class="creature size-dolphin swimmer"
          data-key="dolphin" data-dir="1" data-speed="1.45" data-top="40">
 
-    <img src="../assets/ocean//turtle.png" alt="Turtle" class="creature size-turtle swimmer"
+    <img src="../assets/ocean/turtle.png" alt="Turtle" class="creature size-turtle swimmer"
          data-key="turtle" data-dir="1" data-speed="0.7" data-top="58">
 
-    <img src="../assets/ocean//squid.png" alt="Squid" class="creature size-squid swimmer"
+    <img src="../assets/ocean/squid.png" alt="Squid" class="creature size-squid swimmer"
          data-key="squid" data-dir="1" data-speed="1.15" data-top="48">
 
-    <img src="../assets/ocean//bluefish.png" alt="Blue fish" class="creature size-fish swimmer"
+    <img src="../assets/ocean/bluefish.png" alt="Blue fish" class="creature size-fish swimmer"
          data-key="bluefish" data-dir="1" data-speed="1.5" data-top="26">
 
-    <img src="../assets/ocean//redfish.png" alt="Red fish" class="creature size-fish swimmer"
+    <img src="../assets/ocean/redfish.png" alt="Red fish" class="creature size-fish swimmer"
          data-key="redfish" data-dir="-1" data-speed="1.7" data-top="63">
 
-    <img src="../assets/ocean//yellow fish.png" alt="Yellow fish" class="creature size-fish swimmer"
+    <img src="../assets/ocean/yellow fish.png" alt="Yellow fish" class="creature size-fish swimmer"
          data-key="yellowfish" data-dir="1" data-speed="1.35" data-top="70">
 
-    <img src="../assets/ocean//greenfish.png" alt="Green fish" class="creature size-fish swimmer"
+    <img src="../assets/ocean/greenfish.png" alt="Green fish" class="creature size-fish swimmer"
          data-key="greenfish" data-dir="-1" data-speed="1.25" data-top="35">
 
-    <img src="../assets/ocean//orangefish.png" alt="Orange fish" class="creature size-fish swimmer"
+    <img src="../assets/ocean/orangefish.png" alt="Orange fish" class="creature size-fish swimmer"
          data-key="orangefish" data-dir="1" data-speed="1.55" data-top="52">
 
-    <!-- JELLYFISH (two rising from bottom to top & fading out) -->
-    <img src="../assets/ocean//pinkjellyfish.png" alt="Pink jellyfish" class="creature size-jelly"
+    <!-- JELLYFISH -->
+    <img src="../assets/ocean/pinkjellyfish.png" alt="Pink jellyfish" class="creature size-jelly"
          style="left: 26%; animation: jellyRise 11s ease-in-out infinite;"
          onclick="tapStatic(event, this, 'pinkjellyfish')">
 
-    <img src="../assets/ocean//pinkjellyfish.png" alt="Pink jellyfish" class="creature size-jelly"
+    <img src="../assets/ocean/pinkjellyfish.png" alt="Pink jellyfish" class="creature size-jelly"
          style="right: 14%; animation: jellyRise 13s ease-in-out infinite; animation-delay: -5.5s;"
          onclick="tapStatic(event, this, 'pinkjellyfish')">
 
-    <!-- FLOOR: Octopus (floating), Crab (walking smoothly), Starfish (swaying), Shell -->
-    <img src="../assets/ocean//octopus.png" alt="Octopus" class="creature size-octopus"
+    <!-- FLOOR -->
+    <img src="../assets/ocean/octopus.png" alt="Octopus" class="creature size-octopus"
          style="bottom: 24px; left: 38%; animation: octopusFloat 3.6s ease-in-out infinite;"
          onclick="tapStatic(event, this, 'octopus')">
 
-    <img src="../assets/ocean//redcrab.png" alt="Red crab" class="creature size-crab"
+    <img src="../assets/ocean/redcrab.png" alt="Red crab" class="creature size-crab"
          style="bottom: 14px; animation: crabWalk 14s linear infinite;"
          onclick="tapStatic(event, this, 'redcrab')">
 
-    <img src="../assets/ocean//starfish.png" alt="Starfish" class="creature size-floor"
+    <img src="../assets/ocean/starfish.png" alt="Starfish" class="creature size-floor"
          style="bottom: 14px; left: 6%; animation: starfishSway 4s ease-in-out infinite;"
          onclick="tapStatic(event, this, 'starfish')">
 
-    <img src="../assets/ocean//shell.png" alt="Shell" class="creature size-floor"
+    <img src="../assets/ocean/shell.png" alt="Shell" class="creature size-floor"
          style="bottom: 12px; right: 8%;"
          onclick="tapStatic(event, this, 'shell')">
 
@@ -463,7 +462,7 @@
       applyLanguage(e.target.value);
     });
 
-    // ===== SPEECH (Faster, prefers local voice) =====
+    // ===== SPEECH (Fixed for mobile/fast tapping) =====
     let cachedVoices = [];
     function loadVoices() {
       if ('speechSynthesis' in window) {
@@ -476,24 +475,27 @@
     }
 
     function speakText(text) {
-      if ('speechSynthesis' in window) {
-        if (window.speechSynthesis.speaking) {
-          window.speechSynthesis.cancel();
-        }
+      if (!('speechSynthesis' in window)) return;
+
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      if (synth.paused) synth.resume();
+
+      setTimeout(() => {
         const msg = new SpeechSynthesisUtterance(text);
         const targetLang = i18n[currentLang].voiceLang;
         const langPrefix = targetLang.split('-')[0];
-        const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+        const voices = cachedVoices.length ? cachedVoices : synth.getVoices();
         const bestVoice =
           voices.find(v => v.lang === targetLang && v.localService) ||
           voices.find(v => v.lang === targetLang) ||
           voices.find(v => v.lang.startsWith(langPrefix));
         if (bestVoice) msg.voice = bestVoice;
         msg.lang = targetLang;
-        msg.rate = 1.05;
+        msg.rate = 1.0;
         msg.pitch = 1.05;
-        window.speechSynthesis.speak(msg);
-      }
+        synth.speak(msg);
+      }, 50);
     }
 
     // ===== SOUNDS =====
@@ -501,6 +503,9 @@
     function getAudioCtx() {
       if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
       }
       return audioCtx;
     }
@@ -587,7 +592,7 @@
       setTimeout(() => el.classList.remove('pulse-pop'), 350);
     }
 
-    // ===== SWIMMERS ENGINE (DASH OFF-SCREEN & RETURN FROM OTHER SIDE) =====
+    // ===== SWIMMERS ENGINE =====
     const swimmers = Array.from(document.querySelectorAll('.swimmer')).map((el, i) => {
       const dir = parseInt(el.dataset.dir, 10);
       const baseSpeed = parseFloat(el.dataset.speed);
